@@ -1,0 +1,95 @@
+Private Archive - Quick Windows Install
+
+1. Install Python 3.11 or newer from:
+   https://www.python.org/downloads/windows/
+
+   Enable "Add python.exe to PATH".
+
+2. Install Tesseract OCR for Windows.
+
+   Verify:
+   tesseract --version
+
+3. Extract or copy this package to a normal folder, for example:
+   C:\PrivateArchive
+
+4. Open PowerShell in the package folder.
+
+5. Run setup:
+   powershell -ExecutionPolicy Bypass -File .\setup_windows.ps1
+
+6. Run environment check:
+   .venv\Scripts\python.exe scripts\check_environment.py
+
+7. Run first-run health check:
+   .venv\Scripts\python.exe scripts\first_run_health_check.py
+
+8. Start Private Archive:
+   run_private_archive.bat
+
+9. Open the local URL printed by Streamlit, usually:
+   http://localhost:8501
+
+10. For Gmail, Google Drive, Outlook, Dropbox, Local and iCloud setup, follow:
+   DEPLOYMENT_FOR_NEW_USER.md
+
+Running Private Archive in VS Code
+
+1. Extract the ZIP/package first.
+
+   Do not open the ZIP directly. Extract it to a normal folder, for example:
+   C:\PrivateArchive
+
+2. Open VS Code.
+
+3. Click File -> Open Folder.
+
+4. Select the Private Archive package folder.
+
+5. Click Terminal -> New Terminal.
+
+6. If setup has not been run yet, run:
+   powershell -ExecutionPolicy Bypass -File .\setup_windows.ps1
+
+7. In VS Code, select the Python interpreter:
+   Ctrl+Shift+P
+   Python: Select Interpreter
+   choose .venv\Scripts\python.exe
+
+8. Run environment check:
+   .\.venv\Scripts\python.exe scripts\check_environment.py
+
+9. Run first-run health check:
+   .\.venv\Scripts\python.exe scripts\first_run_health_check.py
+
+10. Start Private Archive:
+    .\run_private_archive.bat
+
+11. Open the Streamlit local URL, normally:
+    http://localhost:8501
+
+12. The browser dashboard is the main Private Archive UI.
+
+13. Keep the VS Code terminal open while the app is running.
+
+14. Stop the app:
+    Ctrl+C
+
+15. Restart later:
+    reopen the folder in VS Code
+    run .\run_private_archive.bat
+
+Advanced manual launch:
+.\.venv\Scripts\python.exe -m streamlit run app\ui\streamlit_app.py
+
+VS Code troubleshooting:
+- run_private_archive.bat not found: open the correct package folder in VS Code.
+- Python interpreter not selected: use Ctrl+Shift+P -> Python: Select Interpreter.
+- .venv missing: run setup_windows.ps1 first.
+- PowerShell execution policy: use the setup command with -ExecutionPolicy Bypass.
+- Port 8501 already in use: stop the old terminal with Ctrl+C, or use the URL Streamlit prints.
+- Browser did not open automatically: copy http://localhost:8501 into the browser.
+- Streamlit command/module error: rerun the environment check and fix any failed checks.
+
+Security reminder:
+Do not send passwords, OAuth tokens, local config files containing secrets, user databases, indexes, logs, cache folders, or private files to anyone.

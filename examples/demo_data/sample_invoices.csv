@@ -1,0 +1,4 @@
+invoice_id,organization,email,total,status
+INV-1001,Northwind Labs,billing@northwind.example,1250.00,paid
+INV-1002,Contoso Research,ap@contoso.example,875.50,pending
+INV-1003,Fabrikam Analytics,finance@fabrikam.example,2400.00,paid

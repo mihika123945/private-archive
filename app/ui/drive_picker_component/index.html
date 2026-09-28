@@ -1,0 +1,216 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <script src="https://apis.google.com/js/api.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    body {
+      margin: 0;
+      color: #1f2937;
+      background: transparent;
+    }
+    .bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 64px;
+    }
+    button {
+      border: 1px solid #2563eb;
+      border-radius: 6px;
+      background: #2563eb;
+      color: #fff;
+      cursor: pointer;
+      font-weight: 650;
+      padding: 0.62rem 0.9rem;
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .hint {
+      color: #4b5563;
+      font-size: 0.86rem;
+      line-height: 1.35;
+    }
+    .status {
+      color: #374151;
+      font-size: 0.82rem;
+      line-height: 1.4;
+      margin-top: 4px;
+      min-height: 20px;
+    }
+    .stage {
+      display: none;
+      margin-top: 8px;
+      min-height: 760px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      background: #f9fafb;
+      align-items: center;
+      justify-content: center;
+      color: #4b5563;
+      font-size: 0.95rem;
+    }
+    .stage.open {
+      display: flex;
+    }
+    .bad {
+      color: #b91c1c;
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <button id="picker" disabled>Choose / Change Drive Files &amp; Folders</button>
+    <div class="hint">Add up to 100 selected items. Reopen the chooser to add files from other folders.</div>
+  </div>
+  <div id="status" class="status">Picker waiting for configuration.</div>
+  <div id="stage" class="stage">Google Drive Picker is opening...</div>
+  <script>
+    const CLOSED_HEIGHT = 96;
+    const Streamlit = {
+      RENDER_EVENT: "streamlit:render",
+      setComponentReady: () => window.parent.postMessage({isStreamlitMessage: true, type: "streamlit:componentReady", apiVersion: 1}, "*"),
+      setFrameHeight: height => window.parent.postMessage({isStreamlitMessage: true, type: "streamlit:setFrameHeight", height}, "*"),
+      setComponentValue: value => window.parent.postMessage({isStreamlitMessage: true, type: "streamlit:setComponentValue", value}, "*"),
+    };
+    const button = document.getElementById("picker");
+    const statusBox = document.getElementById("status");
+    const stage = document.getElementById("stage");
+    let args = {};
+    let lastStatus = "Picker ready.";
+    let pickerOpen = false;
+
+    function viewportSize() {
+      const parentWidth = window.parent && window.parent.innerWidth ? window.parent.innerWidth : 0;
+      const parentHeight = window.parent && window.parent.innerHeight ? window.parent.innerHeight : 0;
+      return {
+        width: Math.max(window.innerWidth || 0, parentWidth, 1100),
+        height: Math.max(window.innerHeight || 0, parentHeight, 850),
+      };
+    }
+
+    function openHeight() {
+      return Math.max(820, Math.floor(viewportSize().height * 0.92));
+    }
+
+    function safeSend(extra) {
+      Streamlit.setComponentValue(Object.assign({selected: [], cancelled: false, error: null}, extra || {}));
+    }
+
+    function setFrame(open) {
+      pickerOpen = Boolean(open);
+      Streamlit.setFrameHeight(pickerOpen ? openHeight() : CLOSED_HEIGHT);
+      stage.classList.toggle("open", Boolean(open));
+    }
+
+    function showStatus(message, bad) {
+      lastStatus = message;
+      statusBox.textContent = message;
+      statusBox.classList.toggle("bad", Boolean(bad));
+    }
+
+    function reportError(error) {
+      const message = error && error.message ? error.message : String(error);
+      setFrame(false);
+      showStatus(`JS error: ${message}`, true);
+      safeSend({error: message, status: "JS error"});
+    }
+
+    window.addEventListener("error", event => reportError(event.error || event.message));
+
+    function openPicker() {
+      try {
+        const missing = [];
+        if (!args.oauthToken) missing.push("OAuth token");
+        if (!args.developerKey) missing.push("developer key");
+        if (!args.appId) missing.push("app ID");
+        if (missing.length) {
+          showStatus(`Picker unavailable: missing ${missing.join(", ")}.`, true);
+          return;
+        }
+        if ((args.existingSelectionCount || 0) >= (args.maxSelectedItems || 100)) {
+          showStatus("Selection limit reached. Remove some items before adding more.", true);
+          return;
+        }
+        setFrame(true);
+        showStatus("Picker opened.");
+        safeSend({status: "Picker opened", pickerOpened: true});
+        if (!window.gapi) {
+          throw new Error("Google API script did not load.");
+        }
+        gapi.load("picker", {
+          callback: createPicker,
+          onerror: () => reportError("gapi.load failed"),
+          timeout: 10000,
+          ontimeout: () => reportError("gapi.load timed out")
+        });
+      } catch (error) {
+        reportError(error);
+      }
+    }
+
+    function createPicker() {
+      try {
+        if (!(window.google && google.picker)) {
+          throw new Error("google.picker is unavailable.");
+        }
+        const docsView = new google.picker.DocsView()
+          .setIncludeFolders(true)
+          .setSelectFolderEnabled(true);
+        const viewport = viewportSize();
+        const pickerWidth = Math.min(Math.floor(viewport.width * 0.95), 1500);
+        const pickerHeight = Math.min(Math.floor(viewport.height * 0.88), 980);
+        const picker = new google.picker.PickerBuilder()
+          .addView(docsView)
+          .enableFeature(google.picker.Feature.MULTISELECT_ENABLED)
+          .setOAuthToken(args.oauthToken)
+          .setDeveloperKey(args.developerKey)
+          .setAppId(args.appId)
+          .setOrigin(window.location.protocol + "//" + window.location.host)
+          .setSize(Math.max(960, pickerWidth), Math.max(680, pickerHeight))
+          .setCallback(data => {
+            if (data.action === google.picker.Action.PICKED) {
+              const selected = data.docs.map(d => ({
+                id: d.id,
+                name: d.name || "",
+                mimeType: d.mimeType || "",
+                type: d.type || "",
+                isFolder: d.type === "folder" || d.mimeType === "application/vnd.google-apps.folder"
+              }));
+              setFrame(false);
+              showStatus(`Selection returned: ${selected.length} item(s).`);
+              safeSend({selected, status: "selection returned"});
+            } else if (data.action === google.picker.Action.CANCEL) {
+              setFrame(false);
+              showStatus("Selection cancelled.");
+              safeSend({cancelled: true, status: "selection cancelled"});
+            }
+          })
+          .build();
+        picker.setVisible(true);
+      } catch (error) {
+        reportError(error);
+      }
+    }
+
+    button.onclick = openPicker;
+
+    window.addEventListener("message", event => {
+      if (!event.data || event.data.type !== Streamlit.RENDER_EVENT) return;
+      args = event.data.args || {};
+      button.disabled = !(args.oauthToken && args.developerKey && args.appId);
+      Streamlit.setFrameHeight(pickerOpen ? openHeight() : CLOSED_HEIGHT);
+      stage.classList.toggle("open", pickerOpen);
+      showStatus(button.disabled ? "Picker missing configuration." : lastStatus);
+    });
+    Streamlit.setComponentReady();
+    Streamlit.setFrameHeight(CLOSED_HEIGHT);
+  </script>
+</body>
+</html>

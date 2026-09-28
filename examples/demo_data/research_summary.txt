@@ -1,0 +1,5 @@
+Synthetic Research Summary
+
+This demo document describes a local-first retrieval system that combines keyword search, vector search, OCR, and provenance tracking.
+
+The important phrase for testing is: hybrid retrieval with grounded citations.

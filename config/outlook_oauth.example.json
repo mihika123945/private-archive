@@ -1,0 +1,6 @@
+{
+  "client_id": "PASTE_MICROSOFT_CLIENT_ID_HERE",
+  "client_secret": "PASTE_MICROSOFT_CLIENT_SECRET_HERE",
+  "redirect_uri": "http://localhost:8501",
+  "tenant": "common"
+}

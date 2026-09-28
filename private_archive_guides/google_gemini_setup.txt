@@ -1,0 +1,88 @@
+PRIVATE ARCHIVE + GOOGLE GEMINI DEVELOPER TOOLS
+BEGINNER SETUP GUIDE
+
+What this does
+--------------
+Private Archive searches your documents on your computer.
+Supported Gemini developer-agent tooling can ask Private Archive for relevant evidence and help answer your questions.
+
+Your full archive is NOT automatically sent to Google or Gemini.
+Only relevant evidence returned for a question is provided.
+
+BEFORE YOU START
+----------------
+You need:
+1. Private Archive installed and running.
+2. A supported Google account with access to the Gemini developer-agent tool you want to use.
+3. A Gemini developer-agent tool that can work with local files or local commands.
+
+IMPORTANT
+---------
+This guide is for supported Gemini developer-agent tooling.
+Regular Gemini browser chat may not be able to access Private Archive on your computer.
+
+RECOMMENDED BEGINNER METHOD
+---------------------------
+Use the setup method recommended by Google for the Gemini developer-agent tool you are using.
+If the tool asks you to use Visual Studio Code, install Visual Studio Code first.
+
+Visual Studio Code is an application that lets developer AI tools work with local projects on your computer.
+
+STEP 1 - Install the required local tool
+Follow Google's current setup instructions for your chosen Gemini developer-agent tool.
+Sign in with your own Google account.
+Do not send your password or account details to Private Archive.
+
+STEP 2 - Open the local AI tool
+Open the supported Gemini developer-agent tool.
+
+STEP 3 - Open the Private Archive folder if the tool asks for a folder
+If the tool asks you to open a folder, open the installed Private Archive project folder on this computer.
+For this development build, that folder is usually the VectorDB-tool folder.
+
+STEP 4 - Copy Private Archive setup instructions
+Return to Private Archive.
+Go to:
+Ask Archive
+Use my AI subscription
+Google - Gemini Developer Tools
+
+Click:
+Copy setup instructions
+
+STEP 5 - Paste into the Gemini developer tool
+Click the tool's chat or input area.
+Paste the setup instructions.
+Send them.
+
+STEP 6 - Ask a first question
+Try:
+"What was my insurance premium last year?"
+
+STEP 7 - Ask a follow-up
+Try:
+"When was that payment due?"
+
+The Gemini developer tool should ask Private Archive again for follow-up questions.
+
+STEP 8 - Next time
+If you start a new Gemini developer-tool conversation, you may need to paste the Private Archive setup instructions again.
+
+TROUBLESHOOTING
+---------------
+Private Archive says the connection is not ready:
+Return to Private Archive.
+Open Ask Archive.
+Choose Use my AI subscription.
+Open Advanced.
+Check Connection and Bridge health.
+
+The Gemini developer tool does not query Private Archive:
+Paste the setup instructions again.
+Ask the tool to use the local Private Archive bridge for archive questions.
+
+No evidence found:
+Make sure the files you need were added and processed in Private Archive.
+
+The Gemini developer tool is not available:
+Your account, region, or plan may not include the needed developer-agent workflow.

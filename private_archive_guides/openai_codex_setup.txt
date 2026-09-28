@@ -1,0 +1,88 @@
+PRIVATE ARCHIVE + OPENAI CODEX
+BEGINNER SETUP GUIDE
+
+What this does
+--------------
+Private Archive searches your documents on your computer.
+Codex can ask Private Archive for relevant evidence and help answer your questions.
+
+Your full archive is NOT automatically sent to Codex.
+Only relevant evidence returned for a question is provided.
+
+BEFORE YOU START
+----------------
+You need:
+1. Private Archive installed and running.
+2. A supported OpenAI or ChatGPT account with access to Codex.
+3. Codex running in a supported local development environment.
+
+RECOMMENDED BEGINNER METHOD
+---------------------------
+Use Visual Studio Code.
+
+Visual Studio Code is an application that lets Codex work with Private Archive on your computer.
+
+STEP 1 - Install Visual Studio Code
+Open your web browser.
+Search for "Visual Studio Code download".
+Download Visual Studio Code from Microsoft.
+Install it using the normal Windows installer.
+
+STEP 2 - Open Visual Studio Code
+Open Visual Studio Code from the Windows Start menu.
+
+STEP 3 - Install or open Codex
+Use the supported Codex option for your OpenAI account and local development setup.
+Sign in with your own OpenAI or ChatGPT account.
+Do not send your password or account details to Private Archive.
+
+STEP 4 - Open the Private Archive folder if your Codex setup asks for a folder
+If Codex asks you to open a folder, open the installed Private Archive project folder on this computer.
+For this development build, that folder is usually the VectorDB-tool folder.
+
+STEP 5 - Copy Private Archive setup instructions
+Return to Private Archive.
+Go to:
+Ask Archive
+Use my AI subscription
+OpenAI - Codex
+
+Click:
+Copy setup instructions
+
+STEP 6 - Paste into Codex
+Click the Codex chat or input area.
+Paste the setup instructions.
+Send them.
+
+STEP 7 - Ask a first question
+Try:
+"What was my insurance premium last year?"
+
+STEP 8 - Ask a follow-up
+Try:
+"When was that payment due?"
+
+Codex should ask Private Archive again for follow-up questions.
+
+STEP 9 - Next time
+If you start a new Codex conversation, you may need to paste the Private Archive setup instructions again.
+
+TROUBLESHOOTING
+---------------
+Private Archive says the connection is not ready:
+Return to Private Archive.
+Open Ask Archive.
+Choose Use my AI subscription.
+Open Advanced.
+Check Connection and Bridge health.
+
+Codex does not query Private Archive:
+Paste the setup instructions again.
+Ask Codex to use the local Private Archive bridge for archive questions.
+
+No evidence found:
+Make sure the files you need were added and processed in Private Archive.
+
+Codex is not available:
+Your account or plan may not include the needed Codex workflow.

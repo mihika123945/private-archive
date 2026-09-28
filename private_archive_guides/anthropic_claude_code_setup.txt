@@ -1,0 +1,88 @@
+PRIVATE ARCHIVE + ANTHROPIC CLAUDE CODE
+BEGINNER SETUP GUIDE
+
+What this does
+--------------
+Private Archive searches your documents on your computer.
+Claude Code can ask Private Archive for relevant evidence and help answer your questions.
+
+Your full archive is NOT automatically sent to Claude Code.
+Only relevant evidence returned for a question is provided.
+
+BEFORE YOU START
+----------------
+You need:
+1. Private Archive installed and running.
+2. A supported Anthropic account with access to Claude Code.
+3. Claude Code running in a supported local development environment.
+
+IMPORTANT
+---------
+This guide is for Claude Code or supported developer-agent tooling.
+Regular Claude browser chat may not be able to access Private Archive on your computer.
+
+RECOMMENDED BEGINNER METHOD
+---------------------------
+Use the setup method recommended by Anthropic for Claude Code.
+If the tool asks you to use Visual Studio Code, install Visual Studio Code first.
+
+Visual Studio Code is an application that lets developer AI tools work with local projects on your computer.
+
+STEP 1 - Install the required local tool
+Follow the official Claude Code setup instructions for your account.
+Sign in with your own Anthropic account.
+Do not send your password or account details to Private Archive.
+
+STEP 2 - Open the local AI tool
+Open Claude Code or the supported Anthropic developer tool.
+
+STEP 3 - Open the Private Archive folder if the tool asks for a folder
+If Claude Code asks you to open a folder, open the installed Private Archive project folder on this computer.
+For this development build, that folder is usually the VectorDB-tool folder.
+
+STEP 4 - Copy Private Archive setup instructions
+Return to Private Archive.
+Go to:
+Ask Archive
+Use my AI subscription
+Anthropic - Claude Code
+
+Click:
+Copy setup instructions
+
+STEP 5 - Paste into Claude Code
+Click the Claude Code chat or input area.
+Paste the setup instructions.
+Send them.
+
+STEP 6 - Ask a first question
+Try:
+"What was my insurance premium last year?"
+
+STEP 7 - Ask a follow-up
+Try:
+"When was that payment due?"
+
+Claude Code should ask Private Archive again for follow-up questions.
+
+STEP 8 - Next time
+If you start a new Claude Code conversation, you may need to paste the Private Archive setup instructions again.
+
+TROUBLESHOOTING
+---------------
+Private Archive says the connection is not ready:
+Return to Private Archive.
+Open Ask Archive.
+Choose Use my AI subscription.
+Open Advanced.
+Check Connection and Bridge health.
+
+Claude Code does not query Private Archive:
+Paste the setup instructions again.
+Ask Claude Code to use the local Private Archive bridge for archive questions.
+
+No evidence found:
+Make sure the files you need were added and processed in Private Archive.
+
+Claude Code is not available:
+Your account or plan may not include the needed Claude Code workflow.

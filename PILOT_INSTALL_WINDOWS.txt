@@ -1,0 +1,32 @@
+PRIVATE ARCHIVE LOCAL INSTALL CHECKLIST - WINDOWS
+
+1. Copy or extract the Private Archive folder onto the Windows computer.
+
+2. Open PowerShell in the Private Archive folder.
+
+3. Run setup:
+   powershell -ExecutionPolicy Bypass -File .\setup_windows.ps1
+
+4. Launch Private Archive:
+   run_private_archive.bat
+
+5. Confirm first-run health:
+   Sources show no connected accounts.
+   Search is empty.
+   Ask Archive reports insufficient evidence if no files are indexed.
+
+6. Add a small Local test folder first.
+   Use synthetic or non-sensitive files.
+   Process the files.
+   Search for something in those files.
+   Ask Archive a simple question.
+
+7. Configure cloud connectors only with deployment-specific provider credentials.
+   Do not copy developer tokens or local runtime data.
+
+8. Restart Private Archive.
+   Confirm connected accounts still appear.
+   Confirm Search and Ask Archive still work.
+
+9. Expand data gradually.
+   Start with small folders or small cloud selections before indexing larger archives.

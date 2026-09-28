@@ -1,0 +1,2 @@
+"""Local Archive RAG application."""
+

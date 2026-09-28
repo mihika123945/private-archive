@@ -1,0 +1,5 @@
+{
+  "app_key": "PASTE_DROPBOX_APP_KEY_HERE",
+  "app_secret": "PASTE_DROPBOX_APP_SECRET_HERE",
+  "redirect_uri": "http://localhost:8501"
+}

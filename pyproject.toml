@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-archive-rag"
+version = "0.1.0"
+description = "Privacy-first local archive indexing MVP"
+requires-python = ">=3.11"
+dependencies = [
+  "streamlit>=1.36,<2", "PyMuPDF>=1.24,<2", "python-docx>=1.1,<2",
+  "python-pptx>=1.0,<2",
+  "pandas>=2.2,<4", "openpyxl>=3.1,<4", "xlrd>=2,<3", "Pillow>=10,<13",
+  "pytesseract>=0.3.13,<1", "numpy>=1.26,<3", "faiss-cpu>=1.8,<2",
+  "sentence-transformers>=3,<6", "transformers>=4.41,<5"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9"]
+ocr-fallbacks = ["paddlepaddle>=3,<4", "paddleocr>=3,<4", "sentencepiece>=0.2,<1", "tiktoken>=0.14,<1"]
+connectors = ["keyring>=25,<26"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
