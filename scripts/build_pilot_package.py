@@ -14,7 +14,7 @@ from scripts.check_distribution_clean import check_distribution_clean
 
 EXCLUDE_DIRS = {
     ".git", ".venv", "venv", ".pytest_cache", "__pycache__", "data", "data-real-validation",
-    "debug", "cache", "logs", "temp", ".streamlit", "evaluation", "local_archive_rag.egg-info",
+    "debug", "demo_runtime", "cache", "logs", "temp", ".streamlit", "evaluation", "local_archive_rag.egg-info",
 }
 EXCLUDE_FILES = {".env", ".streamlit/secrets.toml", "config/dropbox_oauth.local.json", "config/outlook_oauth.local.json"}
 

@@ -194,6 +194,28 @@ http://localhost:8501
 
 Cloud credentials are not required for the local demo. Start with `examples/demo_data` or a small folder of your own non-sensitive files.
 
+## Public Portfolio Demo
+
+To review the project without connecting real accounts or indexing personal files, run the synthetic public demo:
+
+```powershell
+.\run_portfolio_demo.bat
+```
+
+This starts Private Archive with `PRIVATE_ARCHIVE_DEMO_MODE=1` and a dedicated `demo_runtime/` database inside the repo. Demo mode uses synthetic Local, iCloud-style, Google Drive, Gmail, Outlook, and Dropbox records only. Live OAuth, OS keyring access, real cloud sync, Processing Queue actions, external AI, subscription bridge, and API-key modes are disabled.
+
+Example demo questions:
+
+- What was the total on the March invoice?
+- Which recruiter asked for interview availability?
+- What date is the Denver trip?
+- What did the research report say about retrieval accuracy?
+- Where else does this document appear?
+- What is the policy renewal date?
+- Which source contains the project deadline?
+
+See [docs/PUBLIC_DEMO.md](docs/PUBLIC_DEMO.md) for details.
+
 ## Demo Data
 
 Synthetic demo files live in [examples/demo_data](examples/demo_data). They use fake names, fake emails, and fake business content. Do not add real user data to this folder.

@@ -15,6 +15,7 @@ from app.connectors.dropbox_config import load_dropbox_oauth_config
 from app.connectors.google_config import google_setting
 from app.connectors.outlook_config import load_outlook_oauth_config
 from app.database import MetadataRepository
+from app.demo import EXAMPLE_QUERIES, demo_status_cards, ensure_demo_seed, is_demo_mode, reset_demo_runtime
 from app.embeddings import HashEmbeddingProvider, SentenceTransformerProvider
 from app.ingestion import FolderScanner
 from app.ingestion.file_availability import discover_icloud_drive_paths, provider_name_for_path
@@ -53,6 +54,7 @@ settings = Settings.from_environment()
 settings.ensure_directories()
 repository = MetadataRepository(settings.database_path)
 repository.initialize()
+ensure_demo_seed(repository)
 
 
 @st.cache_resource
@@ -61,6 +63,9 @@ def load_embedding(choice: str):
 
 
 def embedding_provider():
+    if is_demo_mode():
+        st.sidebar.caption("Portfolio demo uses deterministic offline search only.")
+        return HashEmbeddingProvider()
     choice = st.sidebar.selectbox("Search model", ["all-MiniLM-L6-v2 (recommended)", "Offline hash fallback"])
     try:
         return load_embedding(choice)
@@ -92,9 +97,60 @@ def go(page: str) -> None:
     st.rerun()
 
 
+def render_demo_banner() -> None:
+    if not is_demo_mode():
+        return
+    st.info("Public Portfolio Demo Mode: using synthetic local demo data only. Live OAuth, keyring access, real cloud sync, and external AI are disabled.")
+
+
+def render_demo_sources() -> None:
+    st.caption("This page shows synthetic source cards so recruiters can inspect the multi-source UX without connecting real accounts.")
+    cards = demo_status_cards()
+    cols = st.columns(3)
+    for index, card in enumerate(cards):
+        with cols[index % 3]:
+            st.subheader(card["Source"])
+            st.write(card["Status"])
+            st.caption(card["Access"])
+    st.divider()
+    st.subheader("Demo source inventory")
+    with repository.connect() as db:
+        rows = db.execute("""SELECT filename,source_location,connector_type,progressive_state,processing_level
+            FROM document_sources
+            WHERE document_id LIKE 'demo_%'
+            ORDER BY source_location,filename""").fetchall()
+    st.dataframe(
+        [
+            {
+                "File": row["filename"],
+                "Source": row["source_location"] or friendly_source(row["connector_type"] or "local"),
+                "State": friendly_state(row["progressive_state"], row["processing_level"]),
+            }
+            for row in rows
+        ],
+        use_container_width=True,
+        hide_index=True,
+    )
+    st.caption("Cloud connection controls are intentionally disabled in demo mode.")
+    if st.button("Reset synthetic demo data"):
+        reset_demo_runtime()
+        st.success("Demo runtime reset. Reloading synthetic data...")
+        st.rerun()
+
+
+def _render_example_query_buttons(target_key: str, label: str) -> None:
+    st.write(label)
+    cols = st.columns(2)
+    for index, item in enumerate(EXAMPLE_QUERIES):
+        if cols[index % 2].button(item.question, key=f"{target_key}_example_{index}"):
+            st.session_state[target_key] = item.question
+            st.rerun()
+
+
 def render_home() -> None:
     c = counts()
     st.title("Private Archive")
+    render_demo_banner()
     st.caption("Local search and answers across files you choose.")
     cols = st.columns(4)
     cols[0].metric("Files found", f"{c['discovered']:,}")
@@ -145,6 +201,10 @@ def render_home() -> None:
 
 def render_sources() -> None:
     st.title("Sources")
+    render_demo_banner()
+    if is_demo_mode():
+        render_demo_sources()
+        return
     st.caption("Choose exactly which local and cloud content this archive can see.")
     _render_oauth_setup_health()
     _render_source_cards()
@@ -164,6 +224,9 @@ def render_sources() -> None:
 
 
 def _render_oauth_setup_health() -> None:
+    if is_demo_mode():
+        st.info("Demo mode is running with synthetic data. Google, Outlook, Dropbox, Gmail OAuth, keyring access, and live cloud sync are disabled.")
+        return
     with st.expander("Setup health"):
         google_ready = bool(google_setting("GOOGLE_OAUTH_CLIENT_ID"))
         dropbox_ready = load_dropbox_oauth_config().is_configured
@@ -349,6 +412,10 @@ def render_storage_settings() -> None:
 
 def render_processing() -> None:
     st.title("Processing")
+    render_demo_banner()
+    if is_demo_mode():
+        st.info("Demo content is already indexed. Processing Queue is disabled so the public demo cannot touch real files or cloud accounts.")
+        return
     st.caption("Turn selected files into searchable local content.")
     provider = embedding_provider()
     render_processing_queue(repository, provider)
@@ -356,6 +423,7 @@ def render_processing() -> None:
 
 def render_search() -> None:
     st.title("Search")
+    render_demo_banner()
     provider = embedding_provider()
     retriever = HybridRetriever(repository, provider)
     source_filter = st.radio("Source", _search_source_filters(), horizontal=True, key="search_source_filter")
@@ -363,6 +431,8 @@ def render_search() -> None:
     account_options = _search_account_filters(source_filter)
     if len(account_options) > 1:
         account_filter = st.selectbox("Account", account_options, key="search_account_filter")
+    if is_demo_mode():
+        _render_example_query_buttons("search_query", "Try a demo search")
     query = st.text_input("Search your archive", key="search_query")
     if query:
         results = _filter_results_by_account(_filter_results_by_source(retriever.search(query, 20), source_filter), account_filter)[:10]
@@ -386,11 +456,18 @@ def render_search() -> None:
                     st.write(f"Parent email subject: {section_metadata['parent_email_subject']}")
                 if source:
                     st.write(f"Original location: {public_source_path(source['absolute_path'])}")
-                    if st.button("Open containing folder", key=f"search-open-{result.chunk_id}"):
+                    if not is_demo_mode() and st.button("Open containing folder", key=f"search-open-{result.chunk_id}"):
                         os.startfile(str(Path(source["absolute_path"]).parent))
 
 def render_ask_archive() -> None:
     st.title("Ask your archive")
+    render_demo_banner()
+    if is_demo_mode():
+        st.caption("Portfolio demo mode uses only the local deterministic answer engine and synthetic indexed evidence.")
+        st.info("External AI, API keys, subscriptions, live OAuth, and keyring access are disabled in demo mode.")
+        _render_example_query_buttons("ask_archive_question", "Try a demo question")
+        render_local_ask_mode()
+        return
     mode = st.radio(
         "Choose how you want answers",
         answer_mode_options(),
@@ -785,6 +862,7 @@ def _format_bytes(value: int) -> str:
 
 def render_needs_review() -> None:
     st.title("Needs Review")
+    render_demo_banner()
     st.caption("Files that were not trusted for answer generation because text quality was too low.")
     with repository.connect() as db:
         rows = db.execute("""SELECT source_id,source_item_id,filename,absolute_path,connector_type,extension,processing_level,progressive_state,policy_reason,source_location

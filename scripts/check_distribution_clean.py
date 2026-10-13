@@ -24,7 +24,7 @@ PROHIBITED_PATTERNS = [
 ]
 PROHIBITED_DIRS = {
     ".venv", "venv", ".pytest_cache", "__pycache__", "data", "data-real-validation",
-    "connector-cache", "cache", "logs", "temp", "debug", "evaluation/results",
+    "connector-cache", "cache", "logs", "temp", "debug", "demo_runtime", "evaluation/results",
     "evaluation/false_insufficient_contexts",
 }
 _DEVELOPER_NAME_PARTS = ("mi" + "hika", "ku" + "bad" + "ia")
