@@ -20,6 +20,12 @@ http://localhost:8501
 
 Keep the terminal open while the app is running. Press `Ctrl+C` in that terminal to stop it.
 
+## Streamlit Community Cloud
+
+Deploy the GitHub repository's `main` branch with `streamlit_demo.py` as the main file. This entry point always enables synthetic demo mode; it does not need cloud credentials or secrets. The existing `requirements.txt` installs the app's Python dependencies. Community Cloud runs on Linux, so the Windows batch file is not used.
+
+The demo runtime is temporary and may be recreated when the app restarts. The public demo shows an example of extracted OCR text; it does not perform live OCR on visitor uploads.
+
 ## What The Demo Shows
 
 - Synthetic Local, iCloud-style, Google Drive, Gmail, Outlook, and Dropbox source cards
