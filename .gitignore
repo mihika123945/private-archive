@@ -19,7 +19,7 @@ connector-cache/
 cache/
 logs/
 temp/
-runtime/
+/runtime/
 indexes/
 demo_runtime/
 debug/test-output/
